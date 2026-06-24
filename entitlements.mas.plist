@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <!-- App Sandbox (필수 for MAS) -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+
+    <!-- 마이크 접근 권한 -->
+    <key>com.apple.security.device.audio-input</key>
+    <true/>
+    <key>com.apple.security.device.microphone</key>
+    <true/>
+
+    <!-- 네트워크 (lamejs CDN 로드용) -->
+    <key>com.apple.security.network.client</key>
+    <true/>
+
+    <!-- 파일 저장 다운로드 -->
+    <key>com.apple.security.files.downloads.read-write</key>
+    <true/>
+
+    <!-- JIT (Electron V8 필요) -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+  </dict>
+</plist>

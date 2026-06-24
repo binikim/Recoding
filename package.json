@@ -1,0 +1,82 @@
+{
+  "name": "recoding",
+  "version": "1.0.1",
+  "description": "심플하고 아름다운 음성 녹음기 — Mac & Windows",
+  "main": "main.js",
+  "author": "Recoding",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:all": "electron-builder --mac dmg --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.recoding.app",
+    "productName": "Recoding",
+    "copyright": "Copyright © 2025 Recoding",
+    "asar": true,
+
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "app.js",
+      "assets/**"
+    ],
+
+    "directories": {
+      "output": "dist"
+    },
+
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "assets/icon.icns",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "음성 녹음 기능을 사용하기 위해 마이크 접근 권한이 필요합니다.",
+        "NSCameraUsageDescription": "음성 녹음 기능을 사용하기 위해 오디오 입력 접근 권한이 필요합니다."
+      },
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] }
+      ]
+    },
+
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Recoding",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "language": "1042"
+    },
+
+    "dmg": {
+      "title": "Recoding 설치",
+      "icon": "assets/icon.icns",
+      "contents": [
+        { "x": 130, "y": 150, "type": "file" },
+        { "x": 380, "y": 150, "type": "link", "path": "/Applications" }
+      ],
+      "window": { "width": 540, "height": 320 }
+    },
+
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}

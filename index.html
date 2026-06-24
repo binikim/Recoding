@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>레코딩 — 음성 녹음기</title>
+  <meta name="description" content="Mac용 심플하고 아름다운 음성 녹음기. 내장 마이크와 스피커를 활용한 고품질 녹음." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Pro+Display:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="15" stroke="url(#grad1)" stroke-width="2"/>
+          <rect x="12" y="8" width="8" height="12" rx="4" fill="url(#grad2)"/>
+          <path d="M9 18c0 3.866 3.134 7 7 7s7-3.134 7-7" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="16" y1="25" x2="16" y2="28" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+            <linearGradient id="grad2" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Recoding</span>
+      </div>
+      <div class="header-actions">
+        <span class="mic-status" id="micStatus">
+          <span class="status-dot"></span>
+          <span class="status-label">준비됨</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Recorder Section -->
+      <section class="recorder-section">
+        <!-- Visualizer -->
+        <div class="visualizer-container" id="visualizerContainer">
+          <canvas class="visualizer-canvas" id="visualizerCanvas"></canvas>
+          <div class="visualizer-glow" id="visualizerGlow"></div>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-display" id="timerDisplay">
+          <span class="timer-text" id="timerText">00:00.00</span>
+          <span class="timer-label" id="timerLabel">녹음 준비</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button class="control-btn secondary" id="playBtn" title="재생" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+
+          <button class="control-btn primary" id="recordBtn" title="녹음 시작">
+            <span class="record-icon" id="recordIcon"></span>
+          </button>
+
+          <button class="control-btn secondary" id="stopBtn" title="정지" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="6" width="12" height="12" rx="2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Volume Meter -->
+        <div class="volume-section">
+          <label class="volume-label">입력 볼륨</label>
+          <div class="volume-meter" id="volumeMeter">
+            <div class="volume-bar" id="volumeBar"></div>
+          </div>
+          <span class="volume-value" id="volumeValue">0 dB</span>
+        </div>
+      </section>
+
+      <!-- Recordings List -->
+      <section class="recordings-section">
+        <div class="recordings-header">
+          <h2 class="recordings-title">녹음 목록</h2>
+          <span class="recordings-count" id="recordingsCount">0개</span>
+        </div>
+
+        <div class="recordings-list" id="recordingsList">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <rect x="18" y="12" width="12" height="17" rx="6" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M13 27c0 6.075 4.925 11 11 11s11-4.925 11-11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="24" y1="38" x2="24" y2="42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="empty-title">녹음이 없습니다</p>
+            <p class="empty-desc">버튼을 눌러 첫 번째 녹음을 시작해보세요</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Format Save Modal -->
+  <div class="format-modal-overlay" id="formatModal">
+    <div class="format-modal">
+      <div class="format-modal-header">
+        <h3 class="format-modal-title">저장 형식 선택</h3>
+        <p class="format-modal-desc">원하는 오디오 형식을 선택하세요</p>
+      </div>
+      <div class="format-options">
+        <button class="format-btn" id="saveMp3Btn">
+          <span class="format-ext">MP3</span>
+          <span class="format-info">손실 압축 · 작은 파일 크기</span>
+        </button>
+        <button class="format-btn" id="saveWavBtn">
+          <span class="format-ext">WAV</span>
+          <span class="format-info">무손실 · 최고 음질</span>
+        </button>
+      </div>
+      <button class="format-cancel-btn" id="formatCancelBtn">취소</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✓</span>
+    <span class="toast-message" id="toastMessage"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
